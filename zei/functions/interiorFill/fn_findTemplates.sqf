@@ -26,6 +26,7 @@ if !(_customTemplate isEqualTo []) then {
 // Mods
 private _hasCUP = isClass (configFile >> "CfgPatches" >> "CUP_Editor_Buildings_Config");
 private _hasGM = isClass (configFile >> "CfgPatches" >> "gm_core");
+private _hasSP = isClass (configFile >> "CfgPatches" >> "ww2_spe_core_c_data_c");
 private _hasVN = isClass (configFile >> "CfgPatches" >> "data_f_vietnam");
 private _hasWS = isClass (configFile >> "CfgPatches" >> "data_f_lxWS");
 private _hasEF = isClass (configFile >> "CfgPatches" >> "EF_Data");
@@ -50,6 +51,9 @@ switch (_tempType) do {
 			};
 			if (_hasEF) then {
 				#include "..\..\templates\mil_ef.sqf"
+			};
+			if (_hasSP) then {
+				#include "..\..\templates\mil_spe.sqf"
 			};
 			if (_hasOP) then {
 				#include "..\..\templates\mil_optre.sqf"
